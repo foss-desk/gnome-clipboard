@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-clipboard@b00f.github.io\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 14:28+0800\n"
+"POT-Creation-Date: 2026-12-02 22:03+0300\n"
 "PO-Revision-Date: 2023-05-22 16:03+0300\n"
 "Last-Translator: Sabri Ünal <libreajans@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -126,6 +126,12 @@ msgstr "Yalnızca sabitlenmiş öğeleri kaydet:"
 
 msgid "Show notifications"
 msgstr "Bildirimleri göster"
+
+msgid "Show panel icon"
+msgstr "Panel simgesini göster"
+
+msgid "Display the clipboard icon in the top panel"
+msgstr "Pano simgesini üst panelde göster"
 
 msgid "Data folder"
 msgstr "Veri klasörü"

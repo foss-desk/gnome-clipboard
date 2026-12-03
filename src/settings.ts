@@ -5,6 +5,7 @@ export const CLIPBOARD_TIMER = 'clipboard-timer';
 export const TIMER_INTERVAL = 'timer-interval';
 export const SAVE_PINNED = 'save-pinned';
 export const SHOW_NOTIFICATIONS = 'show-notifications';
+export const SHOW_PANEL_ICON = 'show-panel-icon';
 export const STORE_IMAGES = 'store-images';
 export const MAX_IMAGE_SIZE = 'max-image-size';
 export const BLACKLIST = 'blacklist';
@@ -43,6 +44,10 @@ export class ExtensionSettings {
 
     showNotifications(): boolean {
         return this._settings.get_boolean(SHOW_NOTIFICATIONS);
+    }
+
+    showPanelIcon(): boolean {
+        return this._settings.get_boolean(SHOW_PANEL_ICON);
     }
 
     storeImages(): boolean {

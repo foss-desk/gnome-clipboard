@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-clipboard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 14:28+0800\n"
+"POT-Creation-Date: 2026-12-02 22:03+0300\n"
 "PO-Revision-Date: 2023-07-11 01:59+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -125,6 +125,12 @@ msgstr "고정된 항목만 저장:"
 
 msgid "Show notifications"
 msgstr "알림 표시"
+
+msgid "Show panel icon"
+msgstr "패널 아이콘 표시"
+
+msgid "Display the clipboard icon in the top panel"
+msgstr "상단 패널에 클립보드 아이콘을 표시합니다"
 
 msgid "Data folder"
 msgstr "데이터 폴더"

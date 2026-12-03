@@ -95,6 +95,7 @@ declare namespace Gtk {
 
 declare module 'resource:///org/gnome/shell/ui/main.js' {
     export const panel: any;
+    export const layoutManager: any;
     export function notify(title: string, msg: string): void;
 }
 
@@ -130,6 +131,8 @@ declare module 'resource:///org/gnome/shell/ui/panelMenu.js' {
     export class Button {
         constructor(menuAlignment: number, nameText: string, dontCreateMenu: boolean);
         menu: any;
+        container: any;
+        visible: boolean;
         add_child(child: any): void;
         emit(signal: string, ...args: any[]): void;
         connect(signal: string, callback: (...args: any[]) => any): number;

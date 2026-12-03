@@ -36,11 +36,13 @@ class ClipboardPanelInternal extends PanelMenu.Button {
     private _saveTimerID: number = 0;
     private _selectedID: number = 0;
     private _openStateChangedID: number = 0;
+    private _menuVisibleChangedID: number = 0;
     private _keyPressEventID: number = 0;
     private _focusTimerID: number = 0;
     private _selectionOwnerChangedID: number = 0;
     private _settingsChangedID: number = 0;
     private _menuNeedsRebuild: boolean = true;
+    private _hiddenMenuAnchor: St.Widget | null = null;
 
     constructor(settings: any, uuid: string, openPrefs: () => void) {
         super(0.0, _('Clipboard'), false);
@@ -69,6 +71,7 @@ class ClipboardPanelInternal extends PanelMenu.Button {
         this.menu.addMenuItem(this._actionBar);
 
         this._settingsChangedID = this._settings.onChanged(() => {
+            this._updatePanelIconVisibility();
             this._refresh();
         });
 
@@ -82,6 +85,9 @@ class ClipboardPanelInternal extends PanelMenu.Button {
     }
 
     public toggle() {
+        if (!this.menu.isOpen && !this.visible) {
+            this._positionHiddenMenuAnchor();
+        }
         this.menu.toggle();
     }
 
@@ -93,6 +99,7 @@ class ClipboardPanelInternal extends PanelMenu.Button {
             style_class: 'system-status-icon',
         });
         this.add_child(icon);
+        this._updatePanelIconVisibility();
 
         this._actionBar.onClearHistory(this.clearHistory.bind(this));
         this._actionBar.onNextItem(this.selectNextItem.bind(this));
@@ -122,6 +129,16 @@ class ClipboardPanelInternal extends PanelMenu.Button {
             },
         );
 
+        // Restore the default sourceActor and hide the temporary anchor only
+        // after the popup finishes its closing animation, so BoxPointer does
+        // not re-anchor to an unmapped actor (0, 0) while fading out.
+        this._menuVisibleChangedID = this.menu.actor.connect('notify::visible', () => {
+            if (!this.menu.actor.visible && this._hiddenMenuAnchor) {
+                this._hiddenMenuAnchor.visible = false;
+                this.menu.sourceActor = this;
+            }
+        });
+
         // Redirect key presses from scroll view to search box
         this._keyPressEventID = this._historyMenu.scrollView.connect(
             'key-press-event',
@@ -130,6 +147,40 @@ class ClipboardPanelInternal extends PanelMenu.Button {
                 return Clutter.EVENT_PROPAGATE;
             },
         );
+    }
+
+    private _updatePanelIconVisibility() {
+        const visible = this._settings.showPanelIcon();
+        if (!visible && this.visible && this.menu.isOpen) {
+            this.menu.close(false);
+        }
+        this.visible = visible;
+        this.container.visible = visible;
+    }
+
+    // When the panel button is hidden, it is unmapped and has no screen
+    // allocation, so BoxPointer would open the menu at (0, 0). Anchor the
+    // menu to a temporary invisible widget aligned with the right panel box
+    // instead, then restore `sourceActor` once the close animation finishes.
+    private _positionHiddenMenuAnchor() {
+        if (!this._hiddenMenuAnchor) {
+            this._hiddenMenuAnchor = new St.Widget({
+                width: 1,
+                height: 1,
+                opacity: 0,
+                reactive: false,
+            });
+            Main.layoutManager.uiGroup.add_child(this._hiddenMenuAnchor);
+        }
+
+        const panelAnchor = Main.panel._rightBox?.visible ? Main.panel._rightBox : Main.panel;
+        const [x, y] = panelAnchor.get_transformed_position();
+        const [, height] = panelAnchor.get_transformed_size();
+
+        this._hiddenMenuAnchor.set_position(x, y);
+        this._hiddenMenuAnchor.set_size(1, Math.max(1, height));
+        this._hiddenMenuAnchor.visible = true;
+        this.menu.sourceActor = this._hiddenMenuAnchor;
     }
 
     // The stylesheet is written for a dark popup. Look at the background the
@@ -428,6 +479,11 @@ class ClipboardPanelInternal extends PanelMenu.Button {
             this._openStateChangedID = 0;
         }
 
+        if (this._menuVisibleChangedID) {
+            this.menu.actor.disconnect(this._menuVisibleChangedID);
+            this._menuVisibleChangedID = 0;
+        }
+
         if (this._keyPressEventID) {
             this._historyMenu.scrollView.disconnect(this._keyPressEventID);
             this._keyPressEventID = 0;
@@ -441,6 +497,12 @@ class ClipboardPanelInternal extends PanelMenu.Button {
         if (this._settingsChangedID) {
             this._settings.getSettings().disconnect(this._settingsChangedID);
             this._settingsChangedID = 0;
+        }
+
+        if (this._hiddenMenuAnchor) {
+            this.menu.sourceActor = this;
+            this._hiddenMenuAnchor.destroy();
+            this._hiddenMenuAnchor = null;
         }
 
         super.destroy();

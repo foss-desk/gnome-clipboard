@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-clipboard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 14:28+0800\n"
+"POT-Creation-Date: 2026-12-02 22:03+0300\n"
 "PO-Revision-Date: 2023-08-14 20:44+0200\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -126,6 +126,12 @@ msgstr "Alleen vastgemaakte items opslaan:"
 
 msgid "Show notifications"
 msgstr "Meldingen tonen"
+
+msgid "Show panel icon"
+msgstr "Paneelpictogram tonen"
+
+msgid "Display the clipboard icon in the top panel"
+msgstr "Het klembordpictogram in de bovenbalk weergeven"
 
 msgid "Data folder"
 msgstr "Gegevensmap"
