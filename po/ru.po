@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-clipboard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 14:28+0800\n"
+"POT-Creation-Date: 2026-12-02 22:03+0300\n"
 "PO-Revision-Date: 2026-06-05 18:56+0300\n"
 "Last-Translator: DUB1401 <vlad.milosta@outlook.com>\n"
 "Language-Team: \n"
@@ -124,6 +124,12 @@ msgstr "Сохранять только закреплённые элемент�
 
 msgid "Show notifications"
 msgstr "Показывать уведомления"
+
+msgid "Show panel icon"
+msgstr "Показывать значок на панели"
+
+msgid "Display the clipboard icon in the top panel"
+msgstr "Отображать значок буфера обмена на верхней панели"
 
 msgid "Data folder"
 msgstr "Папка данных"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-clipboard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 14:28+0800\n"
+"POT-Creation-Date: 2026-12-02 22:03+0300\n"
 "PO-Revision-Date: 2021-06-12 16:33+0800\n"
 "Last-Translator: Mostafa <mostafa.sedaghat@gmail.com>\n"
 "Language-Team: Persian\n"
@@ -123,6 +123,12 @@ msgstr "فقط آیتم‌های سنجاق‌شده ذخیره شود:"
 
 msgid "Show notifications"
 msgstr "نمایش اعلان‌ها"
+
+msgid "Show panel icon"
+msgstr "نمایش نماد در نوار بالایی"
+
+msgid "Display the clipboard icon in the top panel"
+msgstr "نمایش نماد کلیپ‌بورد در نوار بالایی"
 
 msgid "Data folder"
 msgstr "پوشهٔ داده"
