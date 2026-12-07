@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-clipboard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 14:28+0800\n"
+"POT-Creation-Date: 2026-12-02 22:03+0300\n"
 "PO-Revision-Date: 2026-10-23 11:43-0300\n"
 "Last-Translator: kterva\n"
 "Language-Team: Spanish\n"
@@ -123,6 +123,12 @@ msgstr "Guardar solo los elementos fijados:"
 
 msgid "Show notifications"
 msgstr "Mostrar notificaciones"
+
+msgid "Show panel icon"
+msgstr "Mostrar icono en el panel"
+
+msgid "Display the clipboard icon in the top panel"
+msgstr "Mostrar el icono del portapapeles en el panel superior"
 
 msgid "Data folder"
 msgstr "Carpeta de datos"

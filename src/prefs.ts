@@ -117,6 +117,25 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
         notificationsRow.add_suffix(notificationsSwitch);
         group.add(notificationsRow);
 
+        // Show Panel Icon
+        const panelIconRow = new Adw.ActionRow({
+            title: this.gettext('Show panel icon'),
+            subtitle: this.gettext('Display the clipboard icon in the top panel'),
+        });
+        const panelIconSwitch = new Gtk.Switch({
+            valign: Gtk.Align.CENTER,
+            css_classes: ['service-switch'],
+        });
+        settings.bind(
+            Settings.SHOW_PANEL_ICON,
+            panelIconSwitch,
+            'active',
+            Gio.SettingsBindFlags.DEFAULT,
+        );
+        panelIconRow.add_suffix(panelIconSwitch);
+        panelIconRow.set_activatable_widget(panelIconSwitch);
+        group.add(panelIconRow);
+
         // Open Data Folder
         const dataFolderRow = new Adw.ActionRow({
             title: this.gettext('Data folder'),
