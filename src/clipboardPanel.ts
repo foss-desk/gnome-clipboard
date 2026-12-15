@@ -1,6 +1,7 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import GLib from 'gi://GLib';
 import St from 'gi://St';
@@ -21,7 +22,6 @@ import * as utils from './utils.js';
 import * as ConfirmDialog from './confirmDialog.js';
 import * as ActionBar from './actionBar.js';
 import * as SearchBox from './searchBox.js';
-import { _ } from './i18n.js';
 
 class ClipboardPanelInternal extends PanelMenu.Button {
     private _history: History.History;

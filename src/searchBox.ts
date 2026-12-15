@@ -1,7 +1,7 @@
 import St from 'gi://St';
 import GObject from 'gi://GObject';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import { _ } from './i18n.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 export class SearchBox extends PopupMenu.PopupBaseMenuItem {
     public searchEntry: St.Entry;

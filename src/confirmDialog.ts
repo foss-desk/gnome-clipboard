@@ -2,8 +2,8 @@ import St from 'gi://St';
 import GObject from 'gi://GObject';
 import Clutter from 'gi://Clutter';
 import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as utils from './utils.js';
-import { _ } from './i18n.js';
 
 class ConfirmDialog extends ModalDialog.ModalDialog {
     static {

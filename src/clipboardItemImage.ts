@@ -5,11 +5,11 @@ import Meta from 'gi://Meta';
 import GLib from 'gi://GLib';
 import GdkPixbuf from 'gi://GdkPixbuf';
 
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { ClipboardItem, ClipboardItemType, Store } from './clipboardItem.js';
 import type { ClipboardItemData } from './clipboardItem.js';
 import { imageNameFor, imagePathFor, thumbnailPathFor } from './store.js';
 import * as log from './log.js';
-import { _ } from './i18n.js';
 
 const PREVIEW_MAX_WIDTH = 128;
 const PREVIEW_MAX_HEIGHT = 64;

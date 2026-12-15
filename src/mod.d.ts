@@ -158,6 +158,7 @@ declare module 'resource:///org/gnome/shell/extensions/extension.js' {
         gettext(msg: string): string;
         openPreferences(): void;
     }
+    export function gettext(msg: string): string;
 }
 
 declare module 'resource:///org/gnome/shell/extensions/prefs.js' {
@@ -168,6 +169,7 @@ declare module 'resource:///org/gnome/shell/extensions/prefs.js' {
         getSettings(schema?: string): any;
         gettext(msg: string): string;
     }
+    export function gettext(msg: string): string;
 }
 
 declare module 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js' {
@@ -178,6 +180,13 @@ declare module 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js' {
         getSettings(schema?: string): any;
         gettext(msg: string): string;
     }
+    export function gettext(msg: string): string;
+}
+
+// Added to String.prototype by GNOME Shell; replaces printf-style placeholders
+// in translated strings.
+interface String {
+    format(...args: Array<string | number>): string;
 }
 
 declare const global: any;
