@@ -2,11 +2,11 @@ import St from 'gi://St';
 import GObject from 'gi://GObject';
 import Clutter from 'gi://Clutter';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import * as ClipboardItem from './clipboardItem.js';
 import * as utils from './utils.js';
 import * as Tooltip from './tooltip.js';
-import { _ } from './i18n.js';
 
 export class MenuItem extends PopupMenu.PopupBaseMenuItem {
     public cbInfo: ClipboardItem.ClipboardItem;
@@ -110,18 +110,16 @@ export class MenuItem extends PopupMenu.PopupBaseMenuItem {
 
         const minutes = Math.floor(diff / 60);
         if (diff < 3600) {
-            return minutes === 1
-                ? _('1 minute ago')
-                : _('%d minutes ago').replace('%d', String(minutes));
+            return minutes === 1 ? _('1 minute ago') : _('%d minutes ago').format(minutes);
         }
 
         const hours = Math.floor(diff / 3600);
         if (diff < 86400) {
-            return hours === 1 ? _('1 hour ago') : _('%d hours ago').replace('%d', String(hours));
+            return hours === 1 ? _('1 hour ago') : _('%d hours ago').format(hours);
         }
 
         const days = Math.floor(diff / 86400);
-        return days === 1 ? _('1 day ago') : _('%d days ago').replace('%d', String(days));
+        return days === 1 ? _('1 day ago') : _('%d days ago').format(days);
     }
 
     text(): string {

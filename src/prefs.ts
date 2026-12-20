@@ -4,7 +4,10 @@ import Gtk from 'gi://Gtk';
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 
-import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {
+    ExtensionPreferences,
+    gettext as _,
+} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import * as Settings from './settings.js';
 
 export default class GnomeClipboardPreferences extends ExtensionPreferences {
@@ -18,13 +21,13 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
         window.add(page);
 
         const group = new Adw.PreferencesGroup({
-            title: this.gettext('Preferences'),
+            title: _('Preferences'),
         });
         page.add(group);
 
         // History Size
         const historySizeRow = new Adw.ActionRow({
-            title: this.gettext('Maximum size of history:'),
+            title: _('Maximum size of history:'),
         });
         const historySizeSpin = new Gtk.SpinButton({
             valign: Gtk.Align.CENTER,
@@ -46,7 +49,7 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Clipboard Timer
         const timerRow = new Adw.ActionRow({
-            title: this.gettext('Read clipboard by timer:'),
+            title: _('Read clipboard by timer:'),
         });
         const timerSwitch = new Gtk.Switch({
             valign: Gtk.Align.CENTER,
@@ -63,7 +66,7 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Timer Interval
         const intervalRow = new Adw.ActionRow({
-            title: this.gettext('Timer interval (Millisecond):'),
+            title: _('Timer interval (Millisecond):'),
         });
         const intervalSpin = new Gtk.SpinButton({
             valign: Gtk.Align.CENTER,
@@ -85,7 +88,7 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Save Pinned Only
         const savePinnedRow = new Adw.ActionRow({
-            title: this.gettext('Save only pinned items:'),
+            title: _('Save only pinned items:'),
         });
         const savePinnedSwitch = new Gtk.Switch({
             valign: Gtk.Align.CENTER,
@@ -102,7 +105,7 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Show Notifications
         const notificationsRow = new Adw.ActionRow({
-            title: this.gettext('Show notifications'),
+            title: _('Show notifications'),
         });
         const notificationsSwitch = new Gtk.Switch({
             valign: Gtk.Align.CENTER,
@@ -119,8 +122,8 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Show Panel Icon
         const panelIconRow = new Adw.ActionRow({
-            title: this.gettext('Show panel icon'),
-            subtitle: this.gettext('Display the clipboard icon in the top panel'),
+            title: _('Show panel icon'),
+            subtitle: _('Display the clipboard icon in the top panel'),
         });
         const panelIconSwitch = new Gtk.Switch({
             valign: Gtk.Align.CENTER,
@@ -138,11 +141,11 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Open Data Folder
         const dataFolderRow = new Adw.ActionRow({
-            title: this.gettext('Data folder'),
-            subtitle: this.gettext('Open the folder where clipboard history is stored'),
+            title: _('Data folder'),
+            subtitle: _('Open the folder where clipboard history is stored'),
         });
         const openDataFolderButton = new Gtk.Button({
-            label: this.gettext('Open'),
+            label: _('Open'),
             valign: Gtk.Align.CENTER,
             css_classes: ['pref-input'],
         });
@@ -157,14 +160,14 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Images Group
         const imagesGroup = new Adw.PreferencesGroup({
-            title: this.gettext('Images'),
+            title: _('Images'),
         });
         page.add(imagesGroup);
 
         // Store Images
         const storeImagesRow = new Adw.ActionRow({
-            title: this.gettext('Store images:'),
-            subtitle: this.gettext('Save images copied to the clipboard in the history'),
+            title: _('Store images:'),
+            subtitle: _('Save images copied to the clipboard in the history'),
         });
         const storeImagesSwitch = new Gtk.Switch({
             valign: Gtk.Align.CENTER,
@@ -182,8 +185,8 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Maximum Image Size
         const maxImageSizeRow = new Adw.ActionRow({
-            title: this.gettext('Maximum image size (MB):'),
-            subtitle: this.gettext('Ignore images larger than this size'),
+            title: _('Maximum image size (MB):'),
+            subtitle: _('Ignore images larger than this size'),
         });
         const maxImageSizeSpin = new Gtk.SpinButton({
             valign: Gtk.Align.CENTER,
@@ -206,13 +209,13 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Privacy Group
         const privacyGroup = new Adw.PreferencesGroup({
-            title: this.gettext('Privacy'),
+            title: _('Privacy'),
         });
         page.add(privacyGroup);
 
         // Blacklist
         const blacklistRow = new Adw.EntryRow({
-            title: this.gettext('Blacklisted App IDs'),
+            title: _('Blacklisted App IDs'),
             css_classes: ['pref-input'],
         });
 
@@ -230,8 +233,8 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         // Shortcuts Group
         const shortcutGroup = new Adw.PreferencesGroup({
-            title: this.gettext('Keyboard Shortcuts'),
-            description: this.gettext('Use formats like <Super>v, <Control><Alt>c, etc.'),
+            title: _('Keyboard Shortcuts'),
+            description: _('Use formats like <Super>v, <Control><Alt>c, etc.'),
         });
         page.add(shortcutGroup);
 
@@ -239,11 +242,11 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
             shortcutGroup.add(this._createShortcutRow(settings, key, title));
         };
 
-        addShortcutRow(Settings.SHORTCUT_MENU, this.gettext('Toggle History Menu'));
-        addShortcutRow(Settings.SHORTCUT_CLEAR, this.gettext('Clear History'));
-        addShortcutRow(Settings.SHORTCUT_NEXT, this.gettext('Select Next Item'));
-        addShortcutRow(Settings.SHORTCUT_PREV, this.gettext('Select Previous Item'));
-        addShortcutRow(Settings.SHORTCUT_CAPTURE, this.gettext('Toggle Capture'));
+        addShortcutRow(Settings.SHORTCUT_MENU, _('Toggle History Menu'));
+        addShortcutRow(Settings.SHORTCUT_CLEAR, _('Clear History'));
+        addShortcutRow(Settings.SHORTCUT_NEXT, _('Select Next Item'));
+        addShortcutRow(Settings.SHORTCUT_PREV, _('Select Previous Item'));
+        addShortcutRow(Settings.SHORTCUT_CAPTURE, _('Toggle Capture'));
     }
 
     private _loadPreferencesStyle(): void {
@@ -277,7 +280,7 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         const updateButtonLabel = () => {
             const val = settings.get_strv(key);
-            button.set_label(val.length > 0 ? val[0] : this.gettext('None'));
+            button.set_label(val.length > 0 ? val[0] : _('None'));
         };
         updateButtonLabel();
 
@@ -288,7 +291,7 @@ export default class GnomeClipboardPreferences extends ExtensionPreferences {
 
         button.connect('clicked', () => {
             isRecording = true;
-            button.set_label(this.gettext('New shortcut...'));
+            button.set_label(_('New shortcut...'));
             button.add_css_class('suggested-action');
         });
 

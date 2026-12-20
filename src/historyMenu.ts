@@ -1,12 +1,12 @@
 import St from 'gi://St';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import Clutter from 'gi://Clutter';
 
 import * as ScrollMenu from './scrollMenu.js';
 import * as ClipboardItem from './clipboardItem.js';
 import * as MenuItem from './menuItem.js';
 import * as utils from './utils.js';
-import { _ } from './i18n.js';
 
 export class HistoryMenu extends ScrollMenu.ScrollMenu {
     private _onActivateItem: (item: ClipboardItem.ClipboardItem) => void;
