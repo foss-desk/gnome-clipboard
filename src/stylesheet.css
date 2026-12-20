@@ -2,6 +2,11 @@
  * Gnome Clipboard - Premium & Modern UI
  * Inspired by Libadwaita and GNOME 45+ Design Principles
  * GNOME Shell compatible: no CSS variables, no :root
+ *
+ * Accent colors use Shell's `-st-accent-color` token (GNOME 47+), so the
+ * popup follows the user's system accent automatically. The original blue
+ * declarations are kept before each token as a fallback for GNOME 45/46,
+ * where the token and St color functions are unavailable.
  */
 
 .gnome-clipboard {
@@ -47,8 +52,10 @@
 
 .gnome-clipboard .search-box:focus {
     border-color: #3584e4;
+    border-color: -st-accent-color;
     background-color: rgba(255, 255, 255, 0.1);
     box-shadow: 0 0 0 2px rgba(53, 132, 228, 0.15);
+    box-shadow: 0 0 0 2px st-transparentize(-st-accent-color, 0.85);
 }
 
 .gnome-clipboard .search-box-icon {
@@ -94,8 +101,11 @@
 
 .gnome-clipboard .active-btn {
     color: #3584e4;
+    color: -st-accent-color;
     background-color: rgba(53, 132, 228, 0.15);
+    background-color: st-transparentize(-st-accent-color, 0.85);
     border-color: rgba(53, 132, 228, 0.3);
+    border-color: st-transparentize(-st-accent-color, 0.7);
 }
 
 .gnome-clipboard .action-btn-danger:hover {
@@ -155,12 +165,16 @@
 
 .gnome-clipboard .active-switch {
     background-color: rgba(53, 132, 228, 0.18);
+    background-color: st-transparentize(-st-accent-color, 0.82);
     color: #3584e4;
+    color: -st-accent-color;
     border-color: rgba(53, 132, 228, 0.35);
+    border-color: st-transparentize(-st-accent-color, 0.65);
 }
 
 .gnome-clipboard .active-switch:hover {
     background-color: rgba(53, 132, 228, 0.28);
+    background-color: st-transparentize(-st-accent-color, 0.72);
 }
 
 /* ─── Clipboard Items ─────────────────────────────────────── */
@@ -180,7 +194,9 @@
 
 .gnome-clipboard .clipboard-item.selected {
     background-color: rgba(53, 132, 228, 0.15);
+    background-color: st-transparentize(-st-accent-color, 0.85);
     border-color: rgba(53, 132, 228, 0.3);
+    border-color: st-transparentize(-st-accent-color, 0.7);
 }
 
 .gnome-clipboard .clipboard-item-text {
@@ -245,6 +261,7 @@
     font-weight: 800;
     font-size: 0.72em;
     color: #3584e4;
+    color: -st-accent-color;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     opacity: 0.85;
@@ -261,6 +278,7 @@
     height: 72px;
     opacity: 0.18;
     color: #3584e4;
+    color: -st-accent-color;
 }
 
 .gnome-clipboard .empty-state-label {
@@ -294,6 +312,7 @@
 
 .gnome-clipboard.light .search-box:focus {
     border-color: #3584e4;
+    border-color: -st-accent-color;
     background-color: rgba(0, 0, 0, 0.03);
 }
 
@@ -322,6 +341,7 @@
 
 .gnome-clipboard.light .active-btn {
     color: #1c71d8;
+    color: st-darken(-st-accent-color, 8%);
 }
 
 .gnome-clipboard.light .action-btn-danger:hover {
@@ -348,12 +368,16 @@
 
 .gnome-clipboard.light .active-switch {
     background-color: rgba(53, 132, 228, 0.18);
+    background-color: st-transparentize(-st-accent-color, 0.82);
     color: #1c71d8;
+    color: st-darken(-st-accent-color, 8%);
     border-color: rgba(53, 132, 228, 0.35);
+    border-color: st-transparentize(-st-accent-color, 0.65);
 }
 
 .gnome-clipboard.light .active-switch:hover {
     background-color: rgba(53, 132, 228, 0.28);
+    background-color: st-transparentize(-st-accent-color, 0.72);
 }
 
 .gnome-clipboard.light .clipboard-item:hover {
@@ -363,7 +387,9 @@
 
 .gnome-clipboard.light .clipboard-item.selected {
     background-color: rgba(53, 132, 228, 0.15);
+    background-color: st-transparentize(-st-accent-color, 0.85);
     border-color: rgba(53, 132, 228, 0.3);
+    border-color: st-transparentize(-st-accent-color, 0.7);
 }
 
 .gnome-clipboard.light .clipboard-item-text {
@@ -388,10 +414,12 @@
 
 .gnome-clipboard.light .section-header-label {
     color: #1c71d8;
+    color: st-darken(-st-accent-color, 8%);
 }
 
 .gnome-clipboard.light .empty-state-icon {
     color: #1c71d8;
+    color: st-darken(-st-accent-color, 8%);
 }
 
 .gnome-clipboard.light .empty-state-label {
